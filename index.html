@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simply Siddhartha | Modern Minimalist Living</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --sage: #7D8E7E;
+            --beige: #F5F5F0;
+            --earth: #4A4036;
+            --accent: #A3B18A;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--beige);
+            color: var(--earth);
+        }
+
+        .glass-nav {
+            background: rgba(245, 245, 240, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(125, 142, 126, 0.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background-color: var(--sage);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--earth);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(74, 64, 54, 0.4);
+        }
+
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.1);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--sage);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--beige);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--sage);
+            border-radius: 10px;
+        }
+
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold tracking-tight text-sage-900 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-full bg-sage flex items-center justify-center text-white" style="background: var(--sage)">S</span>
+                Simply Siddhartha
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link font-medium">Home</a>
+                <a href="#about" class="nav-link font-medium">About</a>
+                <a href="#services" class="nav-link font-medium">Services</a>
+                <a href="#blog" class="nav-link font-medium">Blog</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full btn-primary text-white font-medium">Get in Touch</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="menuBtn" class="md:hidden p-2 text-earth">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-white translate-x-full mobile-menu md:hidden flex flex-col items-center justify-center space-y-8 text-2xl font-medium">
+        <button id="closeBtn" class="absolute top-6 right-6 p-2"><i data-lucide="x"></i></button>
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#blog" class="mobile-link">Blog</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 px-6 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-sage/10 text-sage font-semibold text-sm mb-6 uppercase tracking-widest" style="color: var(--sage); background: rgba(125,142,126,0.1)">
+                    Welcome to Clarity
+                </span>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+                    Simplify your life. <br/><span class="text-sage" style="color: var(--sage)">Find your essence.</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
+                    Helping you navigate the complexities of modern life through minimalism, mindfulness, and thoughtful design. Start your journey toward a more intentional existence today.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#services" class="px-8 py-4 rounded-full btn-primary text-white font-bold text-center">Explore Services</a>
+                    <a href="#about" class="px-8 py-4 rounded-full border-2 border-sage text-sage font-bold text-center hover:bg-sage hover:text-white transition-all">My Story</a>
+                </div>
+            </div>
+            <div class="relative reveal h-[500px] md:h-[600px]">
+                <!-- High-quality visual representation -->
+                <div class="absolute inset-0 bg-sage/20 rounded-3xl overflow-hidden" style="background: #E8EBE7">
+                    <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&q=80&w=1000" alt="Minimalist Space" class="w-full h-full object-cover mix-blend-multiply opacity-80">
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl hidden md:block">
+                    <div class="flex items-center gap-4 mb-2">
+                        <div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white" style="background: var(--accent)">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-lg">Mindfulness First</span>
+                    </div>
+                    <p class="text-sm text-gray-500">10k+ people helped worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-beige" style="background: var(--beige)">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl font-bold mb-4">The Story Behind "Simply"</h2>
+                <div class="w-20 h-1 bg-sage mx-auto rounded-full" style="background: var(--sage)"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1516534775068-ba3e84529073?auto=format&fit=crop&q=80&w=800" class="rounded-3xl shadow-lg" alt="Siddhartha Profile">
+                </div>
+                <div class="reveal">
+                    <h3 class="text-3xl font-semibold mb-6">Hello, I'm Siddhartha.</h3>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        In a world designed to distract us, I believe true peace comes from stripping away the noise. My mission is to provide you with the tools and perspectives needed to live a life that is high in impact but low in clutter.
+                    </p>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        With over a decade of experience in lifestyle coaching and minimalist design, I blend ancient wisdom with modern productivity to create harmony.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-3xl font-bold text-sage mb-2" style="color: var(--sage)">12+</h4>
+                            <p class="text-sm uppercase tracking-wide font-medium text-gray-500">Years of Experience</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-bold text-sage mb-2" style="color: var(--sage)">150+</h4>
+                            <p class="text-sm uppercase tracking-wide font-medium text-gray-500">Projects Completed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-xl">
+                    <h2 class="text-4xl font-bold mb-4">Curated Solutions</h2>
+                    <p class="text-gray-500 text-lg">We offer specialized services designed to simplify your personal and professional landscape.</p>
+                </div>
+                <a href="#contact" class="hidden md:block text-sage font-bold flex items-center gap-2 group" style="color: var(--sage)">
+                    View All Services <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-8 rounded-3xl bg-beige border border-gray-100 card-hover reveal" style="background: var(--beige)">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-6">
+                        <i data-lucide="layout" class="text-sage" style="color: var(--sage)"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Minimalist Design</h3>
+                    <p class="text-gray-600 mb-6">Transforming physical and digital spaces into clean, functional environments that inspire focus.</p>
+                    <ul class="space-y-3 text-sm text-gray-500 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Space Audit</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Digital Decluttering</li>
+                    </ul>
+                    <a href="#" class="font-semibold text-earth flex items-center gap-2">Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-8 rounded-3xl bg-sage text-white card-hover reveal shadow-xl" style="background: var(--sage)">
+                    <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="compass" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Mindset Coaching</h3>
+                    <p class="text-white/80 mb-6">One-on-one sessions focused on developing intentional habits and reducing mental fatigue.</p>
+                    <ul class="space-y-3 text-sm text-white/70 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Habit Formation</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Stress Management</li>
+                    </ul>
+                    <a href="#" class="font-semibold text-white flex items-center gap-2">Book Session <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-8 rounded-3xl bg-beige border border-gray-100 card-hover reveal" style="background: var(--beige)">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-6">
+                        <i data-lucide="pen-tool" class="text-sage" style="color: var(--sage)"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Content Strategy</h3>
+                    <p class="text-gray-600 mb-6">Crafting messages that resonate with simplicity and authenticity for brands and creators.</p>
+                    <ul class="space-y-3 text-sm text-gray-500 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Copywriting</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Visual Storytelling</li>
+                    </ul>
+                    <a href="#" class="font-semibold text-earth flex items-center gap-2">Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-24 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold mb-4">Notes on Living</h2>
+                <p class="text-gray-500">Weekly insights into the minimalist lifestyle.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="bg-white rounded-3xl overflow-hidden card-hover reveal group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Blog 1">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 text-xs text-sage font-bold uppercase mb-3" style="color: var(--sage)">
+                            <span>Philosophy</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                            <span class="text-gray-400">5 Min Read</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 leading-snug group-hover:text-sage transition-colors" style="color: var(--earth)">The Art of Saying No Without Guilt</h3>
+                        <p class="text-gray-500 text-sm mb-4">Learning to protect your time is the first step toward a simpler life...</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-sm font-bold border-b-2 border-transparent hover:border-sage transition-all">Read Post</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2 -->
+                <article class="bg-white rounded-3xl overflow-hidden card-hover reveal group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Blog 2">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 text-xs text-sage font-bold uppercase mb-3" style="color: var(--sage)">
+                            <span>Lifestyle</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                            <span class="text-gray-400">8 Min Read</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 leading-snug group-hover:text-sage transition-colors" style="color: var(--earth)">Designing Your Morning for Peace</h3>
+                        <p class="text-gray-500 text-sm mb-4">Why a slow morning routine beats a productive one every single time...</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-sm font-bold border-b-2 border-transparent hover:border-sage transition-all">Read Post</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3 -->
+                <article class="bg-white rounded-3xl overflow-hidden card-hover reveal group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Blog 3">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 text-xs text-sage font-bold uppercase mb-3" style="color: var(--sage)">
+                            <span>Nature</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                            <span class="text-gray-400">4 Min Read</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 leading-snug group-hover:text-sage transition-colors" style="color: var(--earth)">Connecting with the Great Outdoors</h3>
+                        <p class="text-gray-500 text-sm mb-4">How nature therapy can reset your nervous system and clarify your mind...</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-sm font-bold border-b-2 border-transparent hover:border-sage transition-all">Read Post</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 px-6 bg-sage/5" style="background: rgba(125,142,126,0.05)">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <i data-lucide="quote" class="w-12 h-12 text-sage/30 mx-auto mb-8"></i>
+            <p class="text-2xl md:text-3xl italic font-light text-earth leading-relaxed mb-8">
+                "Working with Siddhartha was a turning point. My home no longer feels like a storage unit, and my calendar finally has space for what matters."
+            </p>
+            <div class="flex flex-col items-center">
+                <img src="https://i.pravatar.cc/150?u=jane" class="w-16 h-16 rounded-full mb-4 border-2 border-white shadow-sm" alt="Client">
+                <h4 class="font-bold">Sarah Jenkins</h4>
+                <p class="text-sm text-gray-500">Creative Director, NY</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+            <div class="reveal">
+                <h2 class="text-4xl font-bold mb-6">Let's start your <br/>journey.</h2>
+                <p class="text-gray-500 text-lg mb-10 leading-relaxed">
+                    Have a project in mind? Or just want to say hi? I'd love to hear from you. Expect a response within 24 hours.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-beige flex items-center justify-center text-sage flex-shrink-0">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Email me</h4>
+                            <p class="text-gray-500">hello@simplysiddhartha.in</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-beige flex items-center justify-center text-sage flex-shrink-0">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Location</h4>
+                            <p class="text-gray-500">Bengaluru, India / Remote Worldwide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Socials -->
+                <div class="mt-12 flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-sage hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-sage hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-sage hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div class="bg-beige p-8 md:p-12 rounded-[2rem] reveal shadow-sm" style="background: var(--beige)">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-gray-700">Name</label>
+                            <input type="text" required placeholder="Your name" class="w-full px-5 py-4 rounded-xl border-none focus:ring-2 focus:ring-sage focus:outline-none bg-white">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-gray-700">Email</label>
+                            <input type="email" required placeholder="email@example.com" class="w-full px-5 py-4 rounded-xl border-none focus:ring-2 focus:ring-sage focus:outline-none bg-white">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-700">Service Needed</label>
+                        <select class="w-full px-5 py-4 rounded-xl border-none focus:ring-2 focus:ring-sage focus:outline-none bg-white appearance-none">
+                            <option>Minimalist Design</option>
+                            <option>Coaching</option>
+                            <option>Content Creation</option>
+                            <option>General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-700">Message</label>
+                        <textarea rows="4" required placeholder="How can I help you?" class="w-full px-5 py-4 rounded-xl border-none focus:ring-2 focus:ring-sage focus:outline-none bg-white"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-5 rounded-xl btn-primary text-white font-bold flex items-center justify-center gap-2 group">
+                        Send Message <i data-lucide="send" class="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                    </button>
+                    <p id="formFeedback" class="text-center text-sm font-medium text-sage hidden">Thanks! I'll get back to you soon.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 px-6 bg-earth text-white" style="background: var(--earth)">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-3xl font-bold mb-4">Join the Sunday Newsletter</h2>
+            <p class="text-white/60 mb-8 max-w-lg mx-auto">One email every Sunday to help you design a more meaningful life. No spam, just substance.</p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Your best email" class="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 focus:outline-none focus:bg-white/20">
+                <button class="px-8 py-4 rounded-full bg-white text-earth font-bold hover:bg-beige transition-colors">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-2">
+                    <a href="#" class="text-2xl font-bold tracking-tight text-sage-900 flex items-center gap-2 mb-6">
+                        <span class="w-8 h-8 rounded-full bg-sage flex items-center justify-center text-white" style="background: var(--sage)">S</span>
+                        Simply Siddhartha
+                    </a>
+                    <p class="text-gray-500 max-w-sm">A digital corner dedicated to intentional living and high-utility minimalism.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-6">Quick Links</h5>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><a href="#about" class="hover:text-sage transition-colors">About</a></li>
+                        <li><a href="#services" class="hover:text-sage transition-colors">Services</a></li>
+                        <li><a href="#blog" class="hover:text-sage transition-colors">Journal</a></li>
+                        <li><a href="#contact" class="hover:text-sage transition-colors">Work with me</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-6">Legal</h5>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><a href="#" class="hover:text-sage transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-sage transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-sage transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+                <p>&copy; 2024 Simply Siddhartha. Built with intent.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-sage">Instagram</a>
+                    <a href="#" class="hover:text-sage">Twitter</a>
+                    <a href="#" class="hover:text-sage">Dribbble</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Reveal animations on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        reveals.forEach(el => observer.observe(el));
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        const closeMenu = () => {
+            mobileMenu.classList.add('translate-x-full');
+        };
+
+        closeBtn.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // Form Submission Simulation
+        const contactForm = document.getElementById('contactForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                contactForm.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                formFeedback.classList.remove('hidden');
+                setTimeout(() => formFeedback.classList.add('hidden'), 5000);
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
